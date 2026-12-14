@@ -1,0 +1,1 @@
+# Atesh.Resharper
