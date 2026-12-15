@@ -1,9 +1,9 @@
-Steps to install Atesh.Resharper to ReSharper:
+Steps to install this plugin to Resharper:
 
 1. Add this entry to Extension Manager section in Resharper Options Window.
 
 Name:   Atesh.Resharper
-Source: <repository folder>\Atesh.Resharper\bin
+Source: <solution path>\Atesh.Resharper\bin
 
 2. Build this project.
 
