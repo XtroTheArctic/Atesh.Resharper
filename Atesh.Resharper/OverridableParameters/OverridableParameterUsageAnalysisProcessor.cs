@@ -21,7 +21,7 @@ public class OverridableParameterUsageAnalysisProcessor : ICustomUsageAnalysisPr
 
     public void ProcessDeclaration(IDeclaration Declaration, IDeclaredElement Element, IParameters Parameters)
     {
-        if (Element is not IParameter { ContainingParametersOwner: IMethod { IsStatic: false, IsSealed: false } Method } Parameter || !(Method.IsVirtual || Method.IsAbstract || Method.IsOverride) || Method.ContainingType is not ITypeMember { IsSealed: false } || Parameter.Module is not IProjectPsiModule ProjectModule) return;
+        if (Element is not IParameter { ContainingParametersOwner: IMethod { IsStatic: false, IsSealed: false } Method } Parameter || !(Method.IsVirtual || Method.IsAbstract || Method.IsOverride) || Method.ContainingType is not ITypeMember { IsSealed: false } || !DeclarationAccessibility.IsExternallyAccessible(Method) || Parameter.Module is not IProjectPsiModule ProjectModule) return;
 
         if (ProjectModule.Project.GetSolution().GetSettingsStore().GetValue((AteshSettings Settings) => Settings.TreatOverridableMethodParametersAsImplicitlyUsed)) Parameters.UsageData.SetElementState(Parameter, UsageState.PARAMETER_USED_IMPLICITLY);
     }

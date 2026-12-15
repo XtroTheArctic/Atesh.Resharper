@@ -4,7 +4,7 @@ A ReSharper extension providing:
 
 - **Member Order Inspection:** Inspects C# files for incorrect ordering of member declarations.
 - **Public API:** Treats externally accessible declarations in library projects as implicitly used, including protected and protected internal declarations accessible through inheritance. Enabled by default and configurable under ReSharper > Options > Code Inspection > Atesh.
-- **Overridable Method Parameters:** Treats parameters of overridable methods as implicitly used regardless of accessibility or project output type. Enabled by default and independently configurable under ReSharper > Options > Code Inspection > Atesh.
+- **Overridable Method Parameters:** Treats parameters of externally accessible overridable methods as implicitly used regardless of project output type. Internal and private protected methods retain normal unused-parameter inspections. Enabled by default and independently configurable under ReSharper > Options > Code Inspection > Atesh.
 
 ## Build and installation
 

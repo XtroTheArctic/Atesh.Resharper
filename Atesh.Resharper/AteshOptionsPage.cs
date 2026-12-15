@@ -16,6 +16,6 @@ public class AteshOptionsPage : BeSimpleOptionsPage
     public AteshOptionsPage(Lifetime Lifetime, OptionsPageContext PageContext, OptionsSettingsSmartContext SettingsContext) : base(Lifetime, PageContext, SettingsContext)
     {
         AddBoolOption((AteshSettings Settings) => Settings.TreatPublicLibraryDeclarationsAsImplicitlyUsed, "Treat externally accessible declarations in library projects as implicitly used");
-        AddBoolOption((AteshSettings Settings) => Settings.TreatOverridableMethodParametersAsImplicitlyUsed, "Treat parameters of overridable methods as implicitly used");
+        AddBoolOption((AteshSettings Settings) => Settings.TreatOverridableMethodParametersAsImplicitlyUsed, "Treat parameters of externally accessible overridable methods as implicitly used");
     }
 }
