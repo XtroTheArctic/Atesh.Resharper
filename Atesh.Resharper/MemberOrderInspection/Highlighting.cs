@@ -3,32 +3,29 @@ using JetBrains.ReSharper.Feature.Services.Daemon;
 using JetBrains.ReSharper.Psi.CSharp;
 using JetBrains.ReSharper.Psi.CSharp.Tree;
 
-namespace Atesh.Resharper.MemberOrderInspection
+namespace Atesh.Resharper.MemberOrderInspection;
+
+[RegisterConfigurableSeverity(SeverityId, null, HighlightingGroupIds.CodeStyleIssues, Description, Description, Severity.ERROR)]
+[ConfigurableSeverityHighlighting(SeverityId, CSharpLanguage.Name, OverlapResolve = OverlapResolveKind.ERROR, OverloadResolvePriority = 0, ToolTipFormatString = Message)]
+public partial class Highlighting(ICSharpDeclaration Declaration) : IHighlighting
 {
-    [RegisterConfigurableSeverity(SeverityId, null, HighlightingGroupIds.CodeStyleIssues, Description, Description, Severity.ERROR)]
-    [ConfigurableSeverityHighlighting(SeverityId, CSharpLanguage.Name, OverlapResolve = OverlapResolveKind.ERROR, OverloadResolvePriority = 0, ToolTipFormatString = Message)]
-    public partial class Highlighting : IHighlighting
+    public string ToolTip => string.Format(Message, Declaration.DeclaredName);
+    public string ErrorStripeToolTip => ToolTip;
+
+    ICSharpDeclaration Declaration { get; } = Declaration;
+
+    public bool IsValid() => Declaration.IsValid();
+
+    public DocumentRange CalculateRange()
     {
-        public string ToolTip => string.Format(Message, Declaration.DeclaredName);
-        public string ErrorStripeToolTip => ToolTip;
+        if (Declaration.NameIdentifier != null) return Declaration.NameIdentifier.GetHighlightingRange();
 
-        readonly ICSharpDeclaration Declaration;
-
-        public Highlighting(ICSharpDeclaration Declaration) => this.Declaration = Declaration;
-
-        public bool IsValid() => Declaration.IsValid();
-
-        public DocumentRange CalculateRange()
+        return Declaration switch
         {
-            if (Declaration.NameIdentifier != null) return Declaration.NameIdentifier.GetHighlightingRange();
-
-            switch (Declaration)
-            {
-            case IConstructorDeclaration ConstructorDeclaration: return ConstructorDeclaration.TypeName.GetHighlightingRange();
-            case IDestructorDeclaration DestructorDeclaration: return DestructorDeclaration.TypeName.GetHighlightingRange();
-            case IIndexerDeclaration IndexerDeclaration: return IndexerDeclaration.ThisKeyword.GetHighlightingRange();
-            default: return DocumentRange.InvalidRange;
-            }
-        }
+            IConstructorDeclaration ConstructorDeclaration => ConstructorDeclaration.TypeName.GetHighlightingRange(),
+            IDestructorDeclaration DestructorDeclaration => DestructorDeclaration.TypeName.GetHighlightingRange(),
+            IIndexerDeclaration IndexerDeclaration => IndexerDeclaration.ThisKeyword.GetHighlightingRange(),
+            _ => DocumentRange.InvalidRange
+        };
     }
 }

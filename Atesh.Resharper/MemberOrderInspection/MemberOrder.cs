@@ -1,59 +1,59 @@
-﻿// ReSharper disable UnusedMember.Global
+﻿using JetBrains.Annotations;
 
-namespace Atesh.Resharper.MemberOrderInspection
+namespace Atesh.Resharper.MemberOrderInspection;
+
+[UsedImplicitly(ImplicitUseTargetFlags.Members)]
+enum MemberOrder
 {
-    enum MemberOrder
-    {
-        None,
+    None,
 
-        PublicProperty,
-        InternalProperty,
-        ProtectedInternalProperty,
-        ProtectedProperty,
-        PrivateProtectedProperty,
-        PrivateProperty,
+    PublicProperty,
+    InternalProperty,
+    ProtectedInternalProperty,
+    ProtectedProperty,
+    PrivateProtectedProperty,
+    PrivateProperty,
 
-        Indexer,
+    Indexer,
 
-        PublicEvent,
-        InternalEvent,
-        ProtectedInternalEvent,
-        ProtectedEvent,
-        PrivateProtectedEvent,
-        PrivateEvent,
+    PublicEvent,
+    InternalEvent,
+    ProtectedInternalEvent,
+    ProtectedEvent,
+    PrivateProtectedEvent,
+    PrivateEvent,
 
-        PublicField,
-        InternalField,
-        ProtectedInternalField,
-        ProtectedField,
-        PrivateProtectedField,
-        PrivateField,
+    PublicField,
+    InternalField,
+    ProtectedInternalField,
+    ProtectedField,
+    PrivateProtectedField,
+    PrivateField,
 
-        PublicConstructor,
-        InternalConstructor,
-        ProtectedInternalConstructor,
-        ProtectedConstructor,
-        PrivateProtectedConstructor,
-        PrivateConstructor,
+    PublicConstructor,
+    InternalConstructor,
+    ProtectedInternalConstructor,
+    ProtectedConstructor,
+    PrivateProtectedConstructor,
+    PrivateConstructor,
 
-        Destructor,
+    Destructor,
 
-        Method,
+    Method,
 
-        Interface,
+    Interface,
 
-        Struct,
+    Struct,
 
-        Class,
+    Class,
 
-        PublicConstant,
-        InternalConstant,
-        ProtectedInternalConstant,
-        ProtectedConstant,
-        PrivateProtectedConstant,
-        PrivateConstant,
+    PublicConstant,
+    InternalConstant,
+    ProtectedInternalConstant,
+    ProtectedConstant,
+    PrivateProtectedConstant,
+    PrivateConstant,
 
-        Delegate,
-        Enum
-    }
+    Delegate,
+    Enum
 }

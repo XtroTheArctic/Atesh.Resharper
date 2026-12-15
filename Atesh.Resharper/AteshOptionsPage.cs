@@ -7,12 +7,11 @@ using JetBrains.ReSharper.Daemon.SolutionAnalysis.Resources;
 using JetBrains.ReSharper.Feature.Services.Daemon;
 using JetBrains.ReSharper.Feature.Services.Daemon.OptionPages;
 
-namespace Atesh.Resharper
+namespace Atesh.Resharper;
+
+[ZoneMarker(typeof(DaemonZone))]
+[OptionsPage("Atesh", "Atesh", typeof(SolutionAnalysisThemedIcons.FindSimilarIssues), ParentId = CodeInspectionPage.PID)]
+public class AteshOptionsPage : BeSimpleOptionsPage
 {
-    [ZoneMarker(typeof(DaemonZone))]
-    [OptionsPage("Atesh", "Atesh", typeof(SolutionAnalysisThemedIcons.FindSimilarIssues), ParentId = CodeInspectionPage.PID)]
-    public class AteshOptionsPage : BeSimpleOptionsPage
-    {
-        public AteshOptionsPage(Lifetime Lifetime, OptionsPageContext PageContext, OptionsSettingsSmartContext SettingsContext) : base(Lifetime, PageContext, SettingsContext) => AddBoolOption((AteshSettings Settings) => Settings.TreatPublicLibraryDeclarationsAsImplicitlyUsed, "Treat externally accessible declarations in library projects as implicitly used");
-    }
+    public AteshOptionsPage(Lifetime Lifetime, OptionsPageContext PageContext, OptionsSettingsSmartContext SettingsContext) : base(Lifetime, PageContext, SettingsContext) => AddBoolOption((AteshSettings Settings) => Settings.TreatPublicLibraryDeclarationsAsImplicitlyUsed, "Treat externally accessible declarations in library projects as implicitly used");
 }

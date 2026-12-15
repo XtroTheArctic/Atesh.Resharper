@@ -2,44 +2,39 @@ using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.CSharp.Tree;
 using JetBrains.ReSharper.Psi.Tree;
 
-namespace Atesh.Resharper.MemberOrderInspection
+namespace Atesh.Resharper.MemberOrderInspection;
+
+partial class RecursiveElementProcessor
 {
-    partial class RecursiveElementProcessor
-    {
-        static (MemberOrder MemberOrder, bool IsStatic) GetMemberType(ICSharpDeclaration Declaration)
+    static (MemberOrder MemberOrder, bool IsStatic) GetMemberType(ICSharpDeclaration Declaration) =>
+        Declaration switch
         {
-            switch (Declaration)
-            {
-            case IPropertyDeclaration PropertyDeclaration: return (GetMemberOrder(PropertyDeclaration.GetAccessRights(), MemberOrder.PublicProperty), PropertyDeclaration.IsStatic);
-            case IIndexerDeclaration IndexerDeclaration: return (MemberOrder.Indexer, IndexerDeclaration.IsStatic);
-            case IEventDeclaration EventDeclaration: return (GetMemberOrder(EventDeclaration.GetAccessRights(), MemberOrder.PublicEvent), EventDeclaration.IsStatic);
-            case IFieldDeclaration FieldDeclaration: return (GetMemberOrder(FieldDeclaration.GetAccessRights(), MemberOrder.PublicField), FieldDeclaration.IsStatic);
-            case IConstructorDeclaration ConstructorDeclaration: return (GetMemberOrder(ConstructorDeclaration.GetAccessRights(), MemberOrder.PublicConstructor), ConstructorDeclaration.IsStatic);
-            case IDestructorDeclaration DestructorDeclaration: return (MemberOrder.Destructor, DestructorDeclaration.IsStatic);
-            case IMethodDeclaration MethodDeclaration: return (MemberOrder.Method, MethodDeclaration.IsStatic);
-            case IInterfaceDeclaration _: return (MemberOrder.Interface, false);
-            case IStructDeclaration _: return (MemberOrder.Struct, false);
-            case IClassDeclaration ClassDeclaration: return (MemberOrder.Class, ClassDeclaration.IsStatic);
-            case IConstantDeclaration ConstantDeclaration: return (GetMemberOrder(ConstantDeclaration.GetAccessRights(), MemberOrder.PublicConstant), false);
-            case IDelegateDeclaration _: return (MemberOrder.Delegate, false);
-            case IEnumDeclaration _: return (MemberOrder.Enum, false);
-            default: return (MemberOrder.None, false);
-            }
-        }
+            IPropertyDeclaration PropertyDeclaration => (GetMemberOrder(PropertyDeclaration.GetAccessRights(), MemberOrder.PublicProperty), PropertyDeclaration.IsStatic),
+            IIndexerDeclaration IndexerDeclaration => (MemberOrder.Indexer, IndexerDeclaration.IsStatic),
+            IEventDeclaration EventDeclaration => (GetMemberOrder(EventDeclaration.GetAccessRights(), MemberOrder.PublicEvent), EventDeclaration.IsStatic),
+            IFieldDeclaration FieldDeclaration => (GetMemberOrder(FieldDeclaration.GetAccessRights(), MemberOrder.PublicField), FieldDeclaration.IsStatic),
+            IConstructorDeclaration ConstructorDeclaration => (GetMemberOrder(ConstructorDeclaration.GetAccessRights(), MemberOrder.PublicConstructor), ConstructorDeclaration.IsStatic),
+            IDestructorDeclaration DestructorDeclaration => (MemberOrder.Destructor, DestructorDeclaration.IsStatic),
+            IMethodDeclaration MethodDeclaration => (MemberOrder.Method, MethodDeclaration.IsStatic),
+            IInterfaceDeclaration => (MemberOrder.Interface, false),
+            IStructDeclaration => (MemberOrder.Struct, false),
+            IClassDeclaration ClassDeclaration => (MemberOrder.Class, ClassDeclaration.IsStatic),
+            IConstantDeclaration ConstantDeclaration => (GetMemberOrder(ConstantDeclaration.GetAccessRights(), MemberOrder.PublicConstant), false),
+            IDelegateDeclaration => (MemberOrder.Delegate, false),
+            IEnumDeclaration => (MemberOrder.Enum, false),
+            _ => (MemberOrder.None, false)
+        };
 
-        static MemberOrder GetMemberOrder(AccessRights AccessRights, MemberOrder PublicMemberOrder)
+    static MemberOrder GetMemberOrder(AccessRights AccessRights, MemberOrder PublicMemberOrder) =>
+        AccessRights switch
         {
-            switch (AccessRights)
-            {
-            case AccessRights.PUBLIC: return PublicMemberOrder;
-            case AccessRights.INTERNAL: return PublicMemberOrder + 1;
-            case AccessRights.PROTECTED_OR_INTERNAL: return PublicMemberOrder + 2;
-            case AccessRights.PROTECTED: return PublicMemberOrder + 3;
-            case AccessRights.PROTECTED_AND_INTERNAL: return PublicMemberOrder + 4;
-            default: return PublicMemberOrder + 5;
-            }
-        }
+            AccessRights.PUBLIC => PublicMemberOrder,
+            AccessRights.INTERNAL => PublicMemberOrder + 1,
+            AccessRights.PROTECTED_OR_INTERNAL => PublicMemberOrder + 2,
+            AccessRights.PROTECTED => PublicMemberOrder + 3,
+            AccessRights.PROTECTED_AND_INTERNAL => PublicMemberOrder + 4,
+            _ => PublicMemberOrder + 5
+        };
 
-        static bool IsContainer(ITreeNode Element) => Element is ICSharpFile || Element is INamespaceBody || Element is IInterfaceDeclaration || Element is IStructDeclaration || Element is IClassBody;
-    }
+    static bool IsContainer(ITreeNode Element) => Element is ICSharpFile or INamespaceBody or IInterfaceDeclaration or IStructDeclaration or IClassBody;
 }
