@@ -12,31 +12,16 @@
     <SdkVersion>2026.3.0.2</SdkVersion>
     <WaveVersionBase>$(SdkVersion.Substring(2,2))$(SdkVersion.Substring(5,1))</WaveVersionBase>
     <WaveVersion>$(WaveVersionBase).0.0</WaveVersion>
-    <TargetFramework>net472</TargetFramework>
-    <DefineConstants>$(DefineConstants);RESHARPER</DefineConstants>
-    <IncludeBuildOutput>false</IncludeBuildOutput>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="JetBrains.ReSharper.SDK" Version="$(SdkVersion)">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all" IncludeAssets="compile" />
-    <PackageReference Include="JetBrains.Lifetimes" Version="2026.3.2" PrivateAssets="all" IncludeAssets="compile" />
-    <PackageReference Include="Wave" Version="[$(WaveVersion)]" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="bin\net472\Atesh.Resharper.dll" PackagePath="dotFiles" Pack="true" />
-  </ItemGroup>
-
   <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
     <IsPackable>True</IsPackable>
+    <DefineConstants>$(DefineConstants);RESHARPER</DefineConstants>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
     <Version>0</Version>
     <Authors>Atesh</Authors>
     <Company>Atesh Entertainment, Inc.</Company>
-    <Title>Atesh.Resharper</Title>
     <Product>Atesh.Resharper</Product>
     <Description>Atesh.Resharper is a ReSharper extension providing member order inspection and implicit-use annotations for public declarations in library projects.</Description>
     <Copyright />
@@ -57,6 +42,20 @@
     <Compile Remove="bin\**" />
     <EmbeddedResource Remove="bin\**" />
     <None Remove="bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JetBrains.ReSharper.SDK" Version="$(SdkVersion)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all" IncludeAssets="compile" />
+    <PackageReference Include="JetBrains.Lifetimes" Version="2026.3.2" PrivateAssets="all" IncludeAssets="compile" />
+    <PackageReference Include="Wave" Version="[$(WaveVersion)]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="bin\net472\Atesh.Resharper.dll" PackagePath="dotFiles" Pack="true" />
   </ItemGroup>
 
   <ItemGroup>
