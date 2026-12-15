@@ -8,4 +8,7 @@ public class AteshSettings
 {
     [SettingsEntry(true, "Treat externally accessible declarations in library projects as implicitly used")]
     public bool TreatPublicLibraryDeclarationsAsImplicitlyUsed;
+
+    [SettingsEntry(true, "Treat parameters of overridable methods as implicitly used")]
+    public bool TreatOverridableMethodParametersAsImplicitlyUsed;
 }
