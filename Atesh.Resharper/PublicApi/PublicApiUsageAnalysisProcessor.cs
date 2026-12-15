@@ -3,13 +3,14 @@ using JetBrains.Application.Parts;
 using JetBrains.ReSharper.Daemon.UsageChecking;
 using JetBrains.ReSharper.Feature.Services.Daemon;
 using JetBrains.ReSharper.Psi;
+using JetBrains.ReSharper.Psi.CSharp;
 using JetBrains.ReSharper.Psi.Resolve;
 using JetBrains.ReSharper.Psi.Tree;
 
 namespace Atesh.Resharper.PublicApi;
 
 [ZoneMarker(typeof(DaemonZone))]
-[PsiComponent(Instantiation.DemandAnyThreadSafe)]
+[Language(typeof(CSharpLanguage), Instantiation.DemandAnyThreadSafe)]
 public class PublicApiUsageAnalysisProcessor : ICustomUsageAnalysisProcessor
 {
     public void ProcessElement(ITreeNode TreeNode, IParameters Parameters) { }
