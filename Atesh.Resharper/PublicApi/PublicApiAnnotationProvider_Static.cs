@@ -12,7 +12,7 @@ namespace Atesh.Resharper.PublicApi
     {
         static readonly IClrTypeName UsedImplicitlyAttributeName = new ClrTypeName(typeof(UsedImplicitlyAttribute).FullName);
 
-        static bool IsExternallyAccessibleLibraryDeclaration(IDeclaredElement Element)
+        internal static bool IsExternallyAccessibleLibraryDeclaration(IDeclaredElement Element)
         {
             if (!(Element is ITypeMember Member) || !IsExternallyAccessible(Member.GetAccessRights(), Member.ContainingType) || !(Member.Module is IProjectPsiModule ProjectModule)) return false;
 
