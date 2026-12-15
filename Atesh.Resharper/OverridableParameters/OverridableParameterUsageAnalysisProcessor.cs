@@ -1,5 +1,4 @@
 using JetBrains.Application.BuildScript.Application.Zones;
-using JetBrains.Application.Parts;
 using JetBrains.ProjectModel;
 using JetBrains.ReSharper.Daemon.UsageChecking;
 using JetBrains.ReSharper.Feature.Services.Daemon;
@@ -12,7 +11,7 @@ using JetBrains.ReSharper.Psi.Tree;
 namespace Atesh.Resharper.OverridableParameters;
 
 [ZoneMarker(typeof(DaemonZone))]
-[Language(typeof(CSharpLanguage), Instantiation.DemandAnyThreadSafe)]
+[Language(typeof(CSharpLanguage))]
 public class OverridableParameterUsageAnalysisProcessor : ICustomUsageAnalysisProcessor
 {
     public void ProcessElement(ITreeNode TreeNode, IParameters Parameters) { }

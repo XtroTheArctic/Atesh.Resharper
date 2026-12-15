@@ -1,5 +1,4 @@
 using JetBrains.Application.BuildScript.Application.Zones;
-using JetBrains.Application.Parts;
 using JetBrains.ReSharper.Daemon.UsageChecking;
 using JetBrains.ReSharper.Feature.Services.Daemon;
 using JetBrains.ReSharper.Psi;
@@ -10,7 +9,7 @@ using JetBrains.ReSharper.Psi.Tree;
 namespace Atesh.Resharper.PublicApi;
 
 [ZoneMarker(typeof(DaemonZone))]
-[Language(typeof(CSharpLanguage), Instantiation.DemandAnyThreadSafe)]
+[Language(typeof(CSharpLanguage))]
 public class PublicApiUsageAnalysisProcessor : ICustomUsageAnalysisProcessor
 {
     public void ProcessElement(ITreeNode TreeNode, IParameters Parameters) { }
