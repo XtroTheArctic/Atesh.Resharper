@@ -23,7 +23,7 @@
     <Authors>Atesh</Authors>
     <Company>Atesh Entertainment, Inc.</Company>
     <Product>Atesh.Resharper</Product>
-    <Description>Atesh.Resharper is a ReSharper extension providing member order inspection and implicit-use annotations for public declarations in library projects.</Description>
+    <Description>Atesh.Resharper is a ReSharper extension providing member order inspection and implicit-use annotations for externally accessible declarations in library projects.</Description>
     <Copyright />
     <RepositoryUrl>git@github.com:XtroTheArctic/Atesh.Resharper.git</RepositoryUrl>
     <RepositoryType>Git</RepositoryType>

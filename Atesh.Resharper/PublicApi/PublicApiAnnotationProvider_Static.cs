@@ -12,13 +12,16 @@ namespace Atesh.Resharper.PublicApi
     {
         static readonly IClrTypeName UsedImplicitlyAttributeName = new ClrTypeName(typeof(UsedImplicitlyAttribute).FullName);
 
-        static bool IsPublicLibraryDeclaration(IDeclaredElement Element)
+        static bool IsExternallyAccessibleLibraryDeclaration(IDeclaredElement Element)
         {
-            if (!(Element is ITypeMember Member) || Member.GetAccessRights() != AccessRights.PUBLIC || !(Member.Module is IProjectPsiModule ProjectModule)) return false;
+            if (!(Element is ITypeMember Member) || !(Member.Module is IProjectPsiModule ProjectModule)) return false;
 
-            for (var ContainingType = Member.ContainingType; ContainingType != null; ContainingType = ContainingType.GetContainingType())
+            for (var Declaration = Member; Declaration != null; Declaration = Declaration.ContainingType)
             {
-                if (!(ContainingType is IAccessRightsOwner AccessRightsOwner) || AccessRightsOwner.GetAccessRights() != AccessRights.PUBLIC) return false;
+                var Rights = Declaration.GetAccessRights();
+
+                if (Rights == AccessRights.PUBLIC) continue;
+                if (Rights != AccessRights.PROTECTED && Rights != AccessRights.PROTECTED_OR_INTERNAL || Declaration.ContainingType == null || Declaration.ContainingType.IsSealed) return false;
             }
 
             var Project = ProjectModule.Project;

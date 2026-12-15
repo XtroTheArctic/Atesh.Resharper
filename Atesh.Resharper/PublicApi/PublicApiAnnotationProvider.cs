@@ -20,7 +20,7 @@ namespace Atesh.Resharper.PublicApi
 
         public IList<IAttributeInstance> GetAttributeInstances(IClrDeclaredElement Element)
         {
-            if (!IsPublicLibraryDeclaration(Element) || Element is IAttributesOwner AttributesOwner && AttributesOwner.HasAttributeInstance(UsedImplicitlyAttributeName, AttributesSource.Self)) return Array.Empty<IAttributeInstance>();
+            if (!IsExternallyAccessibleLibraryDeclaration(Element) || Element is IAttributesOwner AttributesOwner && AttributesOwner.HasAttributeInstance(UsedImplicitlyAttributeName, AttributesSource.Self)) return Array.Empty<IAttributeInstance>();
 
             return new IAttributeInstance[] { new SpecialAttributeInstance(UsedImplicitlyAttributeName, AnnotationsModuleFactory.GetPsiModule(Element.Module.TargetFrameworkId) ?? Element.Module) };
         }
