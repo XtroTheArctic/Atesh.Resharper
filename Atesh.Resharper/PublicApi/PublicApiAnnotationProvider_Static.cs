@@ -14,14 +14,11 @@ namespace Atesh.Resharper.PublicApi
 
         static bool IsExternallyAccessibleLibraryDeclaration(IDeclaredElement Element)
         {
-            if (!(Element is ITypeMember Member) || !(Member.Module is IProjectPsiModule ProjectModule)) return false;
+            if (!(Element is ITypeMember Member) || !IsExternallyAccessible(Member.GetAccessRights(), Member.ContainingType) || !(Member.Module is IProjectPsiModule ProjectModule)) return false;
 
-            for (var Declaration = Member; Declaration != null; Declaration = Declaration.ContainingType)
+            for (var ContainingType = Member.ContainingType; ContainingType != null; ContainingType = ContainingType.GetContainingType())
             {
-                var Rights = Declaration.GetAccessRights();
-
-                if (Rights == AccessRights.PUBLIC) continue;
-                if (Rights != AccessRights.PROTECTED && Rights != AccessRights.PROTECTED_OR_INTERNAL || Declaration.ContainingType == null || Declaration.ContainingType.IsSealed) return false;
+                if (!(ContainingType is IAccessRightsOwner AccessRightsOwner) || !IsExternallyAccessible(AccessRightsOwner.GetAccessRights(), ContainingType.GetContainingType())) return false;
             }
 
             var Project = ProjectModule.Project;
@@ -30,5 +27,7 @@ namespace Atesh.Resharper.PublicApi
 
             return Project.ProjectProperties.ActiveConfigurations.TryGetConfiguration(ProjectModule.TargetFrameworkId) is IManagedProjectConfiguration Configuration && Configuration.OutputType == ProjectOutputType.LIBRARY;
         }
+
+        static bool IsExternallyAccessible(AccessRights Rights, ITypeElement ContainingType) => Rights == AccessRights.PUBLIC || (Rights == AccessRights.PROTECTED || Rights == AccessRights.PROTECTED_OR_INTERNAL) && ContainingType is ITypeMember ContainingMember && !ContainingMember.IsSealed;
     }
 }
